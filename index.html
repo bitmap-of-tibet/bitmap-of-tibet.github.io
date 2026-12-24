@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bitmap of Tibet — Live Bitcoin Block Thangka Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #18100c 0%, #090605 75%, #000000 100%);
+      color: #f7e6c4; font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #toolbar {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(22, 14, 10, 0.86); border: 1px solid rgba(235, 185, 92, 0.42);
+      border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(8px);
+    }
+    .title { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd479; margin-right: 10px; }
+    .meta { font-family: monospace; font-size: 12px; color: #e8cfa0; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    input, button {
+      background: rgba(38, 24, 16, 0.95); color: #fff4dc;
+      border: 1px solid rgba(235, 185, 92, 0.45); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; outline: none;
+    }
+    input { width: 120px; font-family: monospace; }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: rgba(74, 46, 26, 0.95); border-color: #ffe299; }
+    #frame-wrap {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; padding: 62px 16px 16px;
+    }
+    canvas {
+      max-height: 100%; max-width: 100%; width: auto; height: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(235, 178, 72, 0.18);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <div>
+      <span class="title">Bitmap of Tibet</span>
+      <span id="statusText" class="meta">Connecting to Bitcoin...</span>
+    </div>
+    <div class="controls">
+      <input id="blkInput" type="number" min="0" placeholder="Block # (420203)" />
+      <button id="loadBtn">Paint .bitmap</button>
+      <button id="liveBtn">Live Blocks</button>
+      <button id="repaintBtn">Replay Build</button>
+      <button id="savePngBtn">Download HD PNG</button>
+    </div>
+  </div>
+  <div id="frame-wrap">
+    <canvas id="thangkaCanvas" width="1200" height="1560"></canvas>
+  </div>
+  <script src="thangka_data.js"></script>
+  <script src="thangka_oracle.js"></script>
+  <script src="thangka_2d_painter.js"></script>
+  <div style="position:fixed;bottom:10px;right:14px;z-index:10;background:rgba(22,14,10,0.85);border:1px solid rgba(235,185,92,0.4);border-radius:8px;padding:5px 11px;font-size:11px;color:#e8cfa0;">Powered by <a href="https://aisunra.github.io/" target="_blank" rel="noopener" style="color:#ffd479;font-weight:600;text-decoration:underline;">AI-Space-3D Compute Rentals</a></div>
+</body>
+</html>
