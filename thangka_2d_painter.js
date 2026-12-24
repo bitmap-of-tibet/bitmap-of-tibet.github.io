@@ -286,7 +286,7 @@
       for (let i = 0; i < active.cells.length; i++) {
         const c = active.cells[i];
         if (elapsed < c.releaseTime) continue;
-        const tLocal = Math.max(0, Math.min(1, (elapsed - c.releaseTime) / 1.35));
+        const tLocal = Math.max(0, Math.min(1, (elapsed - c.releaseTime) / 2.20));
         if (tLocal <= 0.01) continue;
 
         const ease = 1 - Math.pow(1 - tLocal, 3);
@@ -354,9 +354,18 @@
   connectLiveMempool();
   pollTip();
   setInterval(pollTip, 15000);
+  let completeWaitTicks = 0;
   setInterval(() => {
-    if (liveState.cells.length && liveState.releasedCount < liveState.cells.length) {
-      releaseLiveTransactions(18);
+    if (!liveState.cells.length) return;
+    if (liveState.releasedCount < liveState.cells.length) {
+      completeWaitTicks = 0;
+      releaseLiveTransactions(14);
+    } else {
+      completeWaitTicks++;
+      if (completeWaitTicks >= 20 && liveState.block !== null) {
+        completeWaitTicks = 0;
+        prepareBlockState(liveState.block + 1, "", true, 0.02);
+      }
     }
   }, 1500);
   requestAnimationFrame(renderFrame);
