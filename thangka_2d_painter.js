@@ -354,6 +354,11 @@
   connectLiveMempool();
   pollTip();
   setInterval(pollTip, 15000);
+  setInterval(() => {
+    if (liveState.cells.length && liveState.releasedCount < liveState.cells.length) {
+      releaseLiveTransactions(18);
+    }
+  }, 1500);
   requestAnimationFrame(renderFrame);
 })();
 
